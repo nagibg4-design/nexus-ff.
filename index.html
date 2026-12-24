@@ -1,0 +1,444 @@
+
+<style>
+.sensi-box {
+  background: #15100e;
+  border: 2px solid #ff8500;
+  border-radius: 20px;
+  padding: 20px;
+  color: white;
+  font-family: Arial;
+  margin: 15px;
+}
+.sensi-box h2 {
+  color: #ff9100;
+  text-align: center;
+}
+.sensi-box select {
+  width: 100%;
+  padding: 14px;
+  background: #25180f;
+  color: white;
+  border: 1px solid #ff8500;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+.sensi-item {
+  background: #24180f;
+  border: 1px solid #693500;
+  padding: 13px;
+  border-radius: 12px;
+  margin: 9px 0;
+  display: flex;
+  justify-content: space-between;
+}
+.sensi-item strong {
+  color: #ff9100;
+}
+.sensi-btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg,#ff9900,#ff5700);
+  color: black;
+  font-size: 17px;
+  font-weight: bold;
+}
+#resultadoSensi {
+  display: none;
+}
+</style>
+
+<div class="sensi-box">
+  <h2>🎯 NEXUS FF SENSI</h2>
+
+  <p>ESCOLHA SUA SENSIBILIDADE</p>
+
+  <select id="tipoSensi">
+    <option value="alta">🔥 SENSI ALTA</option>
+    <option value="media">⚡ SENSI MÉDIA</option>
+    <option value="baixa">🎮 SENSI BAIXA</option>
+  </select>
+
+  <div id="resultadoSensi">
+    <div class="sensi-item">
+      Geral <strong id="sGeral">--</strong>
+    </div>
+    <div class="sensi-item">
+      Ponto vermelho <strong id="sRed">--</strong>
+    </div>
+    <div class="sensi-item">
+      Mira 2x <strong id="s2x">--</strong>
+    </div>
+    <div class="sensi-item">
+      Mira 4x <strong id="s4x">--</strong>
+    </div>
+    <div class="sensi-item">
+      Mira AWM <strong id="sAwm">--</strong>
+    </div>
+    <div class="sensi-item">
+      Olhadinha <strong id="sOlhada">--</strong>
+    </div>
+  </div>
+
+  <button class="sensi-btn" onclick="gerarNovaSensi()">
+    🎲 GERAR SENSIBILIDADE
+  </button>
+
+  <button class="sensi-btn" onclick="copiarNovaSensi()">
+    📋 COPIAR SENSIBILIDADE
+  </button>
+
+  <p id="avisoSensi">Clique em gerar para começar!</p>
+</div>
+
+<script>
+let ultimaSensi = null;
+
+function aleatorio(min,max) {
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function gerarNovaSensi() {
+  const tipo = document.getElementById("tipoSensi").value;
+
+  const faixas = {
+    alta: {
+      geral:[180,200],
+      red:[170,195],
+      mira2:[160,190],
+      mira4:[145,180],
+      awm:[80,120],
+      olhada:[175,200]
+    },
+    media: {
+      geral:[130,165],
+      red:[120,160],
+      mira2:[110,150],
+      mira4:[95,140],
+      awm:[55,100],
+      olhada:[120,165]
+    },
+    baixa: {
+      geral:[80,120],
+      red:[75,115],
+      mira2:[65,105],
+      mira4:[55,95],
+      awm:[30,75],
+      olhada:[80,120]
+    }
+  };
+
+  const f = faixas[tipo];
+
+  ultimaSensi = {
+    geral:aleatorio(...f.geral),
+    red:aleatorio(...f.red),
+    mira2:aleatorio(...f.mira2),
+    mira4:aleatorio(...f.mira4),
+    awm:aleatorio(...f.awm),
+    olhada:aleatorio(...f.olhada)
+  };
+
+  document.getElementById("sGeral").textContent=ultimaSensi.geral;
+  document.getElementById("sRed").textContent=ultimaSensi.red;
+  document.getElementById("s2x").textContent=ultimaSensi.mira2;
+  document.getElementById("s4x").textContent=ultimaSensi.mira4;
+  document.getElementById("sAwm").textContent=ultimaSensi.awm;
+  document.getElementById("sOlhada").textContent=ultimaSensi.olhada;
+
+  document.getElementById("resultadoSensi").style.display="block";
+  document.getElementById("avisoSensi").textContent=
+    "✅ SENSIBILIDADE "+tipo.toUpperCase()+" GERADA!";
+}
+
+function copiarNovaSensi() {
+  if(!ultimaSensi) {
+    alert("Gere uma sensibilidade primeiro!");
+    return;
+  }
+
+  const texto =
+    "NEXUS FF SENSI\n"+
+    "Geral: "+ultimaSensi.geral+"\n"+
+    "Ponto vermelho: "+ultimaSensi.red+"\n"+
+    "Mira 2x: "+ultimaSensi.mira2+"\n"+
+    "Mira 4x: "+ultimaSensi.mira4+"\n"+
+    "AWM: "+ultimaSensi.awm+"\n"+
+    "Olhadinha: "+ultimaSensi.olhada;
+
+  if(navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(texto)
+      .then(()=>alert("Sensi copiada!"))
+      .catch(()=>alert("Não foi possível copiar."));
+  } else {
+    const campo=document.createElement("textarea");
+    campo.value=texto;
+    document.body.appendChild(campo);
+    campo.select();
+    document.execCommand("copy");
+    campo.remove();
+    alert("Sensi copiada!");
+  }
+}
+</script>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS FF</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0c0908;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:15px;
+}
+header{
+ text-align:center;
+ color:#ff8c00;
+ font-size:27px;
+ font-weight:900;
+ padding:20px;
+}
+.subtitle{text-align:center;color:#aaa}
+.card{
+ background:#17110e;
+ border:1px solid #743c08;
+ border-radius:17px;
+ padding:18px;
+ margin:15px 0;
+}
+h3{color:#ff9400;margin-top:0}
+.value{
+ font-size:27px;
+ font-weight:bold;
+ color:#ff9800;
+}
+button{
+ background:linear-gradient(90deg,#ff9d00,#ff5900);
+ border:0;
+ border-radius:10px;
+ padding:14px;
+ width:100%;
+ font-size:15px;
+ font-weight:bold;
+ margin-top:10px;
+ cursor:pointer;
+}
+.status{color:#aaa;font-size:13px}
+.switch{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:10px 0;
+ border-bottom:1px solid #33241b;
+}
+.switch button{width:75px;padding:9px}
+.on{background:#168b50;color:white}
+.off{background:#8b2929;color:white}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.grid .card{margin:0}
+</style>
+</head>
+
+<body>
+
+<header>🔥 NEXUS FF</header>
+<p class="subtitle">PAINEL GAMER DE OTIMIZAÇÃO</p>
+
+<div class="card">
+<h3>📱 INFORMAÇÕES DO APARELHO</h3>
+<p id="device">Detectando aparelho...</p>
+<p id="battery">Bateria: verificando...</p>
+<p id="temperature">Temperatura: não disponível</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>🌐 INTERNET</h3>
+<div class="value" id="internet">--</div>
+<p class="status">Velocidade da conexão</p>
+</div>
+
+<div class="card">
+<h3>💾 ARMAZENAMENTO</h3>
+<div class="value" id="storage">--</div>
+<p class="status">Espaço disponível</p>
+</div>
+</div>
+
+<div class="card">
+<h3>🚀 MODO JOGO</h3>
+<p>Prepare uma sessão de jogo com cronômetro.</p>
+<div class="value" id="timer">00:00:00</div>
+<button onclick="startGame()">INICIAR SESSÃO</button>
+<button onclick="stopGame()">ENCERRAR SESSÃO</button>
+</div>
+
+<div class="card">
+<h3>❄️ PROTEÇÃO TÉRMICA</h3>
+<p id="thermal">Monitoramento disponível quando suportado.</p>
+<button onclick="checkBattery()">VERIFICAR BATERIA</button>
+</div>
+
+<div class="card">
+<h3>⚙️ FUNÇÕES ON / OFF</h3>
+
+<div class="switch">
+<span>🔔 Alerta de bateria baixa</span>
+<button id="batterySwitch" class="on"
+onclick="toggleAlert('battery')">ON</button>
+</div>
+
+<div class="switch">
+<span>🌡️ Alerta de aquecimento</span>
+<button id="heatSwitch" class="on"
+onclick="toggleAlert('heat')">ON</button>
+</div>
+</div>
+
+<div class="card">
+<h3>📊 DIAGNÓSTICO</h3>
+<button onclick="diagnostic()">ANALISAR APARELHO</button>
+<p id="diagnostic">Aguardando análise...</p>
+</div>
+
+<script>
+let batteryAlert=true;
+let heatAlert=true;
+let timerInterval=null;
+let seconds=0;
+let batteryManager=null;
+
+document.getElementById("device").textContent=
+ "Sistema: "+navigator.userAgent;
+
+function toggleAlert(type){
+ if(type==="battery"){
+  batteryAlert=!batteryAlert;
+  updateButton("batterySwitch",batteryAlert);
+ }
+ if(type==="heat"){
+  heatAlert=!heatAlert;
+  updateButton("heatSwitch",heatAlert);
+ }
+}
+
+function updateButton(id,state){
+ const b=document.getElementById(id);
+ b.textContent=state?"ON":"OFF";
+ b.className=state?"on":"off";
+}
+
+async function checkBattery(){
+ if(!navigator.getBattery){
+  document.getElementById("battery").textContent=
+  "Bateria: recurso não disponível neste navegador.";
+  return;
+ }
+
+ try{
+  batteryManager=await navigator.getBattery();
+  updateBattery();
+
+  batteryManager.addEventListener("levelchange",updateBattery);
+ }catch(e){
+  document.getElementById("battery").textContent=
+  "Não foi possível consultar a bateria.";
+ }
+}
+
+function updateBattery(){
+ if(!batteryManager)return;
+
+ const level=Math.round(batteryManager.level*100);
+
+ document.getElementById("battery").textContent=
+ "Bateria: "+level+"%";
+
+ if(level<=20 && batteryAlert){
+  alert("Atenção! Bateria abaixo de 20%.");
+ }
+}
+
+async function checkStorage(){
+ if(navigator.storage && navigator.storage.estimate){
+  const data=await navigator.storage.estimate();
+  const free=data.quota-data.usage;
+
+  document.getElementById("storage").textContent=
+   (free/1024/1024).toFixed(0)+" MB";
+ }else{
+  document.getElementById("storage").textContent="N/D";
+ }
+}
+
+async function checkInternet(){
+ const start=performance.now();
+
+ try{
+  await fetch("https://www.google.com/favicon.ico?x="+Date.now(),
+   {mode:"no-cors",cache:"no-store"});
+  const end=performance.now();
+
+  document.getElementById("internet").textContent=
+   Math.round(end-start)+" ms";
+ }catch(e){
+  document.getElementById("internet").textContent="OFF";
+ }
+}
+
+function startGame(){
+ if(timerInterval)return;
+
+ timerInterval=setInterval(()=>{
+  seconds++;
+
+  const h=String(Math.floor(seconds/3600)).padStart(2,"0");
+  const m=String(Math.floor((seconds%3600)/60)).padStart(2,"0");
+  const s=String(seconds%60).padStart(2,"0");
+
+  document.getElementById("timer").textContent=
+   h+":"+m+":"+s;
+ },1000);
+}
+
+function stopGame(){
+ clearInterval(timerInterval);
+ timerInterval=null;
+ seconds=0;
+ document.getElementById("timer").textContent="00:00:00";
+}
+
+function diagnostic(){
+ const result=[
+  "Navegador: "+navigator.appName,
+  "Conexão: "+(navigator.onLine?"ONLINE":"OFFLINE"),
+  "Memória estimada: "+
+   (navigator.deviceMemory||"Não disponível")+" GB",
+  "Núcleos informados: "+
+   (navigator.hardwareConcurrency||"N/D")
+ ];
+
+ document.getElementById("diagnostic").innerHTML=
+ result.map(x=>"<p>"+x+"</p>").join("");
+}
+
+checkBattery();
+checkStorage();
+checkInternet();
+</script>
+
+</body>
+</html>
